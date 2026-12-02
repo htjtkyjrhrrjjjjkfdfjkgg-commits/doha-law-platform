@@ -1,0 +1,14 @@
+.neon
+node_modules/
+.env.local
+
+# Private files and backups
+.env*
+.neon
+.agents/
+backup*/
+*.backup
+data/
+cookies.txt
+login-headers.txt
+node_modules/

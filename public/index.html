@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827"><title>D/Doha El Zayet</title>
+<style>
+:root{--bg:#0d1422;--panel:#172235;--panel2:#1e2d44;--gold:#d8b56d;--text:#f5f2eb;--muted:#b6c0cf;--line:#2d3b51}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:#111c2d;border-bottom:1px solid var(--line);padding:13px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:bold;color:var(--gold);font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:normal}
+nav{display:flex;gap:7px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:var(--panel2);color:var(--text)}
+button:hover{border-color:var(--gold)}.primary{background:var(--gold);color:#172033;border:0;font-weight:bold}
+main{max-width:1050px;margin:auto;padding:22px 15px 55px}.panel,.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.hero{padding:28px;background:linear-gradient(135deg,#1a2a42,#111a2a)}h1{font-size:clamp(26px,5vw,40px);margin:8px 0}h2{margin:0 0 12px;color:var(--gold)}p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.hidden{display:none!important}
+input{width:100%;padding:12px;margin:6px 0 12px;border-radius:9px;border:1px solid var(--line);background:#0e1726;color:white;font:inherit}
+label{display:block;color:var(--muted);font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#chatMessages{height:220px;overflow:auto;background:#0e1726;border-radius:10px;padding:10px;margin:12px 0}
+.msg{background:var(--panel2);padding:8px;margin:7px 0;border-radius:8px;overflow-wrap:anywhere}.msg small{color:var(--gold);margin-right:8px}
+#videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}
+video{width:100%;background:#05080e;border-radius:10px;min-height:130px;object-fit:cover}
+.note{background:#202c3e;border-radius:9px;padding:10px;color:var(--muted);font-size:12px;margin-top:12px}
+.course{padding:12px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}nav button{font-size:12px;padding:7px}}
+</style></head>
+<body>
+<header><div class="brand">D/Doha El Zayet <small>منصة التعليم القانوني</small></div>
+<nav id="mainNav" class="hidden">
+<button onclick="page('home')">الرئيسية</button><button onclick="page('courses')">الدورات</button><button onclick="page('library')">المكتبة</button><button onclick="page('discussion')">المحادثات</button><button onclick="page('call')">الاتصال الجماعي</button><button id="adminTab" class="hidden" onclick="page('admin')">إدارة الأعضاء</button><button onclick="logout()">خروج</button>
+</nav></header>
+<main>
+<section id="auth" class="panel">
+<h2>مرحباً بك في منصة D/Doha El Zayet</h2><p>سجّل الدخول أو أنشئ حساب طالب جديداً.</p>
+<div class="grid">
+<div class="card"><h3>تسجيل الدخول</h3><label>البريد الإلكتروني</label><input id="loginEmail" type="email" autocomplete="username"><label>كلمة المرور</label><input id="loginPass" type="password" autocomplete="current-password"><button class="primary" onclick="login()">دخول</button></div>
+<div class="card"><h3>إنشاء حساب طالب</h3><label>الاسم</label><input id="regName" maxlength="40"><label>البريد الإلكتروني</label><input id="regEmail" type="email"><label>كلمة المرور (8 أحرف على الأقل)</label><input id="regPass" type="password" minlength="8"><button class="primary" onclick="register()">إنشاء الحساب</button></div>
+</div><p id="authError" role="alert"></p><div class="note">لأمان المنصة، التسجيل العام ينشئ حساب طالب فقط. المدير يستطيع ترقية حسابات المعلمين من لوحة الإدارة. اختر كلمة مرور قوية ولا تستخدم كلمة مرورك الشخصية في مواقع أخرى.</div>
+</section>
+
+<section id="home" class="hidden">
+<div class="hero"><span style="color:var(--gold)">منصة تعليمية قانونية</span><h1>أهلاً بك في D/Doha El Zayet</h1><p>تعلم القانون، ناقش الأفكار، وشارك في المحاضرات الجماعية.</p><div class="row"><button class="primary" onclick="page('courses')">استكشف الدورات</button><button onclick="page('call')">ابدأ اتصالاً جماعياً</button></div><p id="welcome"></p></div>
+<div class="grid"><div class="card"><h2>⚖️ الدورات القانونية</h2><p>مواد تعليمية في فروع القانون.</p></div><div class="card"><h2>📚 المكتبة</h2><p>مكان للمراجع والملخصات.</p></div><div class="card"><h2>👥 التعلم الجماعي</h2><p>محادثات واتصال جماعي بين المشاركين.</p></div></div>
+</section>
+<section id="courses" class="panel hidden"><h2>الدورات التعليمية</h2><div class="course">مدخل إلى القانون — قيد الإعداد</div><div class="course">القانون المدني — قيد الإعداد</div><div class="course">القانون الجنائي — قيد الإعداد</div><div class="course">القانون التجاري — قيد الإعداد</div></section>
+<section id="library" class="panel hidden"><h2>المكتبة القانونية</h2><p>سيتم إضافة الكتب والمراجع والملفات التعليمية مع توثيق مصادرها.</p></section>
+<section id="discussion" class="panel hidden"><h2>غرفة النقاش العامة</h2><p>شارك سؤالاً أو معلومة تعليمية.</p><input id="chatName" disabled><div id="chatMessages"></div><form id="chatForm"><input id="chatText" maxlength="800" placeholder="اكتب رسالتك..." required><button class="primary">إرسال</button></form></section>
+<section id="call" class="panel hidden">
+<h2>الاتصال الجماعي بالصوت والصورة</h2>
+<div id="roomAdmin" class="course hidden">
+<h3>إنشاء غرفة محاضرة</h3>
+<input id="newRoomName" maxlength="80" placeholder="اكتب اسم الغرفة الجديدة">
+<button class="primary" onclick="createRoom()">إنشاء الغرفة</button>
+</div>
+<label>اختر غرفة المحاضرة</label>
+<select id="roomSelect">
+<option value="">جاري تحميل الغرف...</option>
+</select>
+<button onclick="loadRooms()">تحديث قائمة الغرف</button>
+<div class="row">
+<button class="primary" id="joinCall" onclick="joinCall()">دخول الاتصال وتشغيل الكاميرا</button>
+<button onclick="toggleMic()">كتم/تشغيل الميكروفون</button>
+<button onclick="toggleCamera()">إيقاف/تشغيل الكاميرا</button>
+<button onclick="leaveCall()">مغادرة الاتصال</button>
+</div>
+<div id="videos"><video id="localVideo" autoplay muted playsinline></video></div>
+<p id="callStatus" class="muted">اختر غرفة للبدء.</p>
+<div class="note">الاتصال يحتاج إلى HTTPS عند تشغيله على الإنترنت، وقد يحتاج إلى خادم TURN لضمان الاتصال بين مختلف الشبكات.</div>
+</section>
+<section id="admin" class="panel hidden">
+<h2>لوحة إدارة الأعضاء والطلاب</h2>
+<div class="card">
+<h3>إضافة طالب جديد</h3>
+<label>اسم الطالب</label>
+<input id="studentName" placeholder="اسم الطالب">
+<label>البريد الإلكتروني</label>
+<input id="studentEmail" type="email" placeholder="البريد الإلكتروني">
+<label>كلمة المرور (8 أحرف على الأقل)</label>
+<input id="studentPassword" type="password" placeholder="كلمة مرور الطالب">
+<button class="primary" onclick="createStudent()">إضافة الطالب</button>
+</div>
+<h3>قائمة الأعضاء</h3>
+<div id="userList"></div>
+</section>
+</main><footer>D/Doha El Zayet © <span id="year"></span> — منصة تعليمية قانونية</footer>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+let me=null, socket=null, localStream=null, peers=new Map(), micOn=true, cameraOn=true;
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+async function api(url,body){const r=await fetch(url,{method:body?"POST":"GET",headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw Error(d.error||"حدث خطأ");return d}
+function showError(e){$("authError").textContent=e.message}
+function page(id){
+  ["home","courses","library","discussion","call","admin"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
+  if(id==="admin" && me && me.role==="admin"){
+    loadUsers();
+  }
+}
+async function enter(user){
+me=user;
+$("auth").classList.add("hidden");
+$("mainNav").classList.remove("hidden");
+$("welcome").textContent=`مرحباً ${user.name} — نوع الحساب: ${user.role==="admin"?"مدير":user.role==="teacher"?"معلم":"طالب"}`;
+$("chatName").value=user.name;
+$("adminTab").classList.toggle("hidden",user.role!=="admin");
+$("roomAdmin").classList.toggle("hidden",user.role!=="admin");
+page("home");
+socket=io();
+setupChat();
+socket.on("خطأ_الاتصال", message => {
+  leaveCall();
+  $("callStatus").textContent="تعذر الاتصال: "+message;
+});
+socket.on("تم_دخول_الغرفة", room => {
+  $("callStatus").textContent="أنت الآن داخل: "+room.name;
+});
+if(user.role==="admin")loadUsers();
+loadRooms();
+}
+async function login(){try{const d=await api("/api/login",{email:$("loginEmail").value,password:$("loginPass").value});enter(d.user)}catch(e){showError(e)}}
+async function register(){try{const d=await api("/api/register",{name:$("regName").value,email:$("regEmail").value,password:$("regPass").value});enter(d.user)}catch(e){showError(e)}}
+async function logout(){leaveCall();if(socket)socket.disconnect();await api("/api/logout",{});location.reload()}
+async function checkSession(){try{const d=await api("/api/me");if(d.user)enter(d.user)}catch(e){}}
+function setupChat(){
+  socket.on("سجل_الرسائل",a=>a.forEach(addMessage));
+  socket.on("رسالة_جديدة",addMessage);
+  $("chatForm").onsubmit=e=>{
+    e.preventDefault();
+    const text=$("chatText").value.trim();
+    if(text){
+      socket.emit("رسالة_جديدة",{text});
+      $("chatText").value="";
+    }
+  };
+}
+
+async function createStudent(){
+  const name=$("studentName").value.trim();
+  const email=$("studentEmail").value.trim();
+  const password=$("studentPassword").value;
+  try{
+    await api("/api/admin/students",{name,email,password});
+    $("studentName").value="";
+    $("studentEmail").value="";
+    $("studentPassword").value="";
+    alert("تمت إضافة الطالب بنجاح");
+    await loadUsers();
+  }catch(e){alert(e.message)}
+}
+
+async function loadUsers(){
+  try{
+    const d=await api("/api/users");
+    $("userList").replaceChildren();
+
+    d.users.forEach(u=>{
+      const row=document.createElement("div");
+      row.className="course";
+
+      const label=document.createElement("div");
+      label.textContent=`${u.name} — ${u.email} — ${
+        u.role==="admin"?"مدير":u.role==="teacher"?"معلم":"طالب"
+      }`;
+      row.append(label);
+
+      if(u.role==="student"){
+        const edit=document.createElement("button");
+        edit.textContent="تعديل البيانات";
+        edit.onclick=async()=>{
+          const name=prompt("اسم الطالب:",u.name);
+          if(name===null)return;
+          const email=prompt("البريد الإلكتروني:",u.email);
+          if(email===null)return;
+          try{
+            await api("/api/admin/students/"+u.id+"/update",{name,email});
+            await loadUsers();
+            alert("تم تحديث بيانات الطالب");
+          }catch(e){alert(e.message)}
+        };
+
+        const remove=document.createElement("button");
+        remove.textContent="حذف الطالب";
+        remove.onclick=async()=>{
+          if(!confirm("هل أنت متأكد من حذف هذا الطالب؟"))return;
+          try{
+            await api("/api/admin/students/"+u.id+"/delete",{});
+            await loadUsers();
+            alert("تم حذف الطالب");
+          }catch(e){alert(e.message)}
+        };
+
+        row.append(edit,remove);
+      }else if(u.role==="teacher"){
+        const select=document.createElement("select");
+        ["teacher","student"].forEach(role=>{
+          const option=document.createElement("option");
+          option.value=role;
+          option.textContent=role==="teacher"?"معلم":"طالب";
+          select.append(option);
+        });
+        select.value=u.role;
+
+        const update=document.createElement("button");
+        update.textContent="تحديث الصلاحية";
+        update.onclick=async()=>{
+          try{
+            await api("/api/users/"+u.id+"/role",{role:select.value});
+            await loadUsers();
+          }catch(e){alert(e.message)}
+        };
+        row.append(select,update);
+      }
+
+      $("userList").append(row);
+    });
+  }catch(e){alert(e.message)}
+}
+
+function makePeer(id){const pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));pc.onicecandidate=e=>{if(e.candidate)socket.emit("إشارة_اتصال",{to:id,signal:{candidate:e.candidate}})};pc.ontrack=e=>{let v=$("video-"+id);if(!v){v=document.createElement("video");v.id="video-"+id;v.autoplay=true;v.playsInline=true;$("videos").append(v)}v.srcObject=e.streams[0]};pc.onconnectionstatechange=()=>{if(["failed","closed","disconnected"].includes(pc.connectionState)){pc.close();peers.delete(id);const v=$("video-"+id);if(v)v.remove()}};peers.set(id,pc);return pc}
+async function loadRooms(){
+  if(!me || !socket) return;
+  const select=$("roomSelect");
+  try {
+    const data=await api("/api/rooms");
+    select.replaceChildren();
+    const first=document.createElement("option");
+    first.value="";
+    first.textContent=data.rooms.length?"اختر غرفة المحاضرة":"لا توجد غرف متاحة حالياً";
+    select.append(first);
+    data.rooms.forEach(room=>{
+      const option=document.createElement("option");
+      option.value=room.id;
+      option.textContent=room.name;
+      select.append(option);
+    });
+  } catch(e) {
+    select.replaceChildren();
+    const option=document.createElement("option");
+    option.value="";
+    option.textContent="تعذر تحميل الغرف";
+    select.append(option);
+    $("callStatus").textContent=e.message;
+  }
+}
+
+async function createRoom(){
+  if(!me || me.role!=="admin"){
+    alert("إنشاء الغرف متاح للمدير فقط");
+    return;
+  }
+  const name=$("newRoomName").value.trim();
+  if(name.length<2){
+    alert("اكتب اسم الغرفة بشكل صحيح");
+    return;
+  }
+  try {
+    await api("/api/rooms",{name});
+    $("newRoomName").value="";
+    await loadRooms();
+    $("callStatus").textContent="تم إنشاء الغرفة بنجاح.";
+  } catch(e) {
+    alert(e.message);
+  }
+}
+
+async function joinCall(){
+  try {
+    if(!socket) throw Error("سجّل الدخول أولاً");
+    if(localStream) return;
+    const roomId=$("roomSelect").value;
+    if(!roomId) throw Error("اختر غرفة متاحة أولاً");
+
+    localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:true});
+    $("localVideo").srcObject=localStream;
+
+    socket.off("قائمة_المشاركين");
+    socket.off("عضو_دخل_الاتصال");
+    socket.off("عضو_خرج_من_الاتصال");
+    socket.off("إشارة_اتصال");
+
+    socket.on("قائمة_المشاركين",async list=>{
+      for(const p of list){
+        if(peers.has(p.socketId)) continue;
+        const pc=makePeer(p.socketId);
+        const offer=await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        socket.emit("إشارة_اتصال",{
+          to:p.socketId,
+          signal:{description:pc.localDescription}
+        });
+      }
+    });
+
+    socket.on("عضو_دخل_الاتصال",()=>{
+      $("callStatus").textContent="انضم مشارك جديد إلى الغرفة.";
+    });
+
+    socket.on("عضو_خرج_من_الاتصال",p=>{
+      const pc=peers.get(p.socketId);
+      if(pc) pc.close();
+      peers.delete(p.socketId);
+      const video=$("video-"+p.socketId);
+      if(video) video.remove();
+    });
+
+    socket.on("إشارة_اتصال",async p=>{
+      let pc=peers.get(p.from);
+      if(!pc) pc=makePeer(p.from);
+      try {
+        if(p.signal.description){
+          await pc.setRemoteDescription(p.signal.description);
+          if(p.signal.description.type==="offer"){
+            const answer=await pc.createAnswer();
+            await pc.setLocalDescription(answer);
+            socket.emit("إشارة_اتصال",{
+              to:p.from,
+              signal:{description:pc.localDescription}
+            });
+          }
+        } else if(p.signal.candidate){
+          await pc.addIceCandidate(p.signal.candidate);
+        }
+      } catch(e) {
+        console.error("خطأ في إشارة الاتصال:",e);
+      }
+    });
+
+    socket.emit("دخول_غرفة_اتصال",roomId);
+    $("callStatus").textContent="جارٍ الانضمام إلى الغرفة...";
+  } catch(e) {
+    leaveCall();
+    $("callStatus").textContent="تعذر بدء الاتصال: "+e.message;
+  }
+}
+
+function toggleMic(){if(!localStream)return;micOn=!micOn;localStream.getAudioTracks().forEach(t=>t.enabled=micOn)}
+function toggleCamera(){if(!localStream)return;cameraOn=!cameraOn;localStream.getVideoTracks().forEach(t=>t.enabled=cameraOn)}
+function leaveCall(){
+  if(socket) socket.emit("مغادرة_غرفة_اتصال");
+  for(const pc of peers.values()) pc.close();
+  peers.clear();
+  if(localStream){
+    localStream.getTracks().forEach(track=>track.stop());
+    localStream=null;
+  }
+  $("localVideo").srcObject=null;
+  document.querySelectorAll("#videos video:not(#localVideo)").forEach(v=>v.remove());
+  micOn=true;
+  cameraOn=true;
+  $("callStatus").textContent="غادرت الاتصال.";
+}
+checkSession();
+</script></body></html>
